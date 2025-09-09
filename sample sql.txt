@@ -1,0 +1,122 @@
+-- =====================================
+-- E-Commerce Sales Database Project
+-- Author: Sample Portfolio Project
+-- =====================================
+
+-- Create Database
+CREATE DATABASE EcommerceDB;
+USE EcommerceDB;
+
+-- Create Customers Table
+CREATE TABLE Customers (
+    CustomerID INT PRIMARY KEY,
+    FirstName VARCHAR(50),
+    LastName VARCHAR(50),
+    Email VARCHAR(100),
+    City VARCHAR(50),
+    Country VARCHAR(50)
+);
+
+-- Create Products Table
+CREATE TABLE Products (
+    ProductID INT PRIMARY KEY,
+    ProductName VARCHAR(100),
+    Category VARCHAR(50),
+    Price DECIMAL(10,2),
+    StockQuantity INT
+);
+
+-- Create Orders Table
+CREATE TABLE Orders (
+    OrderID INT PRIMARY KEY,
+    CustomerID INT,
+    OrderDate DATE,
+    FOREIGN KEY (CustomerID) REFERENCES Customers(CustomerID)
+);
+
+-- Create OrderDetails Table
+CREATE TABLE OrderDetails (
+    OrderDetailID INT PRIMARY KEY,
+    OrderID INT,
+    ProductID INT,
+    Quantity INT,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID),
+    FOREIGN KEY (ProductID) REFERENCES Products(ProductID)
+);
+
+-- Create Payments Table
+CREATE TABLE Payments (
+    PaymentID INT PRIMARY KEY,
+    OrderID INT,
+    Amount DECIMAL(10,2),
+    PaymentDate DATE,
+    FOREIGN KEY (OrderID) REFERENCES Orders(OrderID)
+);
+
+-- Insert Sample Customers
+INSERT INTO Customers VALUES
+(1, 'Alice', 'Johnson', 'alice.j@example.com', 'New York', 'USA'),
+(2, 'Bob', 'Smith', 'bob.s@example.com', 'London', 'UK'),
+(3, 'Catherine', 'Lee', 'cathy.l@example.com', 'Toronto', 'Canada');
+
+-- Insert Sample Products
+INSERT INTO Products VALUES
+(1, 'Laptop', 'Electronics', 1200.00, 30),
+(2, 'Headphones', 'Electronics', 150.00, 100),
+(3, 'Coffee Maker', 'Home Appliances', 80.00, 20);
+
+-- Insert Sample Orders
+INSERT INTO Orders VALUES
+(101, 1, '2023-01-15'),
+(102, 2, '2023-02-10'),
+(103, 3, '2023-03-05');
+
+-- Insert Sample OrderDetails
+INSERT INTO OrderDetails VALUES
+(1, 101, 1, 1),
+(2, 101, 2, 2),
+(3, 102, 3, 1),
+(4, 103, 2, 1);
+
+-- Insert Sample Payments
+INSERT INTO Payments VALUES
+(1, 101, 1500.00, '2023-01-16'),
+(2, 102, 80.00, '2023-02-11'),
+(3, 103, 150.00, '2023-03-06');
+
+-- =====================================
+-- Example Queries for Analysis
+-- =====================================
+
+-- 1. Total Sales by Customer
+SELECT c.FirstName, c.LastName, SUM(p.Amount) AS TotalSpent
+FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+JOIN Payments p ON o.OrderID = p.OrderID
+GROUP BY c.CustomerID;
+
+-- 2. Best-Selling Products
+SELECT pr.ProductName, SUM(od.Quantity) AS TotalSold
+FROM OrderDetails od
+JOIN Products pr ON od.ProductID = pr.ProductID
+GROUP BY pr.ProductName
+ORDER BY TotalSold DESC;
+
+-- 3. Monthly Revenue
+SELECT MONTH(PaymentDate) AS Month, SUM(Amount) AS Revenue
+FROM Payments
+GROUP BY MONTH(PaymentDate);
+
+-- 4. Customers with Highest Spend
+SELECT c.FirstName, c.LastName, SUM(p.Amount) AS TotalSpent
+FROM Customers c
+JOIN Orders o ON c.CustomerID = o.CustomerID
+JOIN Payments p ON o.OrderID = p.OrderID
+GROUP BY c.CustomerID
+ORDER BY TotalSpent DESC
+LIMIT 3;
+
+-- 5. Products with Low Stock
+SELECT ProductName, StockQuantity
+FROM Products
+WHERE StockQuantity < 50;
