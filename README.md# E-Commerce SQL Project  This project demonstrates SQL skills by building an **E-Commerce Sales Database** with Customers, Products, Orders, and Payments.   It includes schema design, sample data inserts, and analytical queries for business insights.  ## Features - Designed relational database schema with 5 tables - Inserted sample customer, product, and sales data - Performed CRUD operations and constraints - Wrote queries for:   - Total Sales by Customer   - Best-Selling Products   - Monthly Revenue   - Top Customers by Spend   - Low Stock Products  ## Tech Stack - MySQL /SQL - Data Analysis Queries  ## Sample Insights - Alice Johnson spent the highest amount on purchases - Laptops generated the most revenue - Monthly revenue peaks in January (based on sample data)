@@ -1,0 +1,24 @@
+# E-Commerce SQL Project
+
+This project demonstrates SQL skills by building an **E-Commerce Sales Database** with Customers, Products, Orders, and Payments.  
+It includes schema design, sample data inserts, and analytical queries for business insights.
+
+## Features
+- Designed relational database schema with 5 tables
+- Inserted sample customer, product, and sales data
+- Performed CRUD operations and constraints
+- Wrote queries for:
+  - Total Sales by Customer
+  - Best-Selling Products
+  - Monthly Revenue
+  - Top Customers by Spend
+  - Low Stock Products
+
+## Tech Stack
+- MySQL / SQL
+- Data Analysis Queries
+
+## Sample Insights
+- Alice Johnson spent the highest amount on purchases
+- Laptops generated the most revenue
+- Monthly revenue peaks in January (based on sample data)
